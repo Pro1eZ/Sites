@@ -1023,13 +1023,20 @@
 </script>
 <script>
 (function(){
-    function setNavActive(){
-        var hash = window.location.hash;
-        document.getElementById('nav-features').classList.toggle('active', hash === '' || hash === '#features');
-        document.getElementById('nav-pro').classList.toggle('active', hash === '#pro');
-    }
-    setNavActive();
-    window.addEventListener('hashchange', setNavActive);
+    var navFeatures = document.getElementById('nav-features');
+    var navPro = document.getElementById('nav-pro');
+    var sectionFeatures = document.getElementById('features');
+    var sectionPro = document.getElementById('pro');
+    if (!navFeatures || !navPro || !sectionFeatures || !sectionPro) return;
+    var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+            if (e.target === sectionPro) navPro.classList.toggle('active', e.isIntersecting);
+            if (e.target === sectionFeatures) navFeatures.classList.toggle('active', e.isIntersecting);
+        });
+    }, { threshold: 0.1 });
+    io.observe(sectionFeatures);
+    io.observe(sectionPro);
+    navFeatures.classList.add('active'); // default on load
 })();
 </script>
 </body>
