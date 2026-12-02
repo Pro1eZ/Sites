@@ -429,31 +429,57 @@
         /* SCREENSHOT STRIP */
         .screenshot-strip-wrap {
             overflow: hidden;
-            padding: 0 0 40px;
+            padding: 20px 0 50px;
         }
+        /* Fanned lineup on wide screens: phones overlap with a gentle tilt (center raised). Keeps the
+           .screenshot-strip class so the existing lightbox/zoom (click + arrows + swipe) still binds. */
         .screenshot-strip {
             display: flex;
-            gap: 16px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            padding: 8px 24px 16px;
-            scrollbar-width: none;
-            justify-content: safe center;
+            justify-content: center;
+            align-items: flex-end;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 0 10px;
         }
         .screenshot-strip::-webkit-scrollbar { display: none; }
         .screenshot-strip img {
-            flex-shrink: 0;
-            width: 200px;
+            width: 185px;
             height: auto;
-            border-radius: 28px;
-            scroll-snap-align: start;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            border-radius: 24px;
+            margin: 0 -22px;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.6);
             border: 1px solid var(--border);
             cursor: zoom-in;
-            transition: transform 0.15s, box-shadow 0.15s;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .screenshot-strip img:hover { transform: scale(1.04); box-shadow: 0 12px 48px rgba(0,0,0,0.7); }
+        .screenshot-strip img:nth-child(1) { transform: translateY(40px) rotate(-9deg); z-index: 1; }
+        .screenshot-strip img:nth-child(2) { transform: translateY(22px) rotate(-6deg); z-index: 2; }
+        .screenshot-strip img:nth-child(3) { transform: translateY(8px)  rotate(-3deg); z-index: 3; }
+        .screenshot-strip img:nth-child(4) { transform: translateY(0)    rotate(0deg);  z-index: 4; }
+        .screenshot-strip img:nth-child(5) { transform: translateY(8px)  rotate(3deg);  z-index: 3; }
+        .screenshot-strip img:nth-child(6) { transform: translateY(22px) rotate(6deg);  z-index: 2; }
+        .screenshot-strip img:nth-child(7) { transform: translateY(40px) rotate(9deg);  z-index: 1; }
+        .screenshot-strip img:hover { transform: translateY(-10px) scale(1.05) !important; z-index: 20 !important; box-shadow: 0 24px 64px rgba(0,0,0,0.75); }
+        /* On narrow screens, fall back to the smooth horizontal side-scroll so it stays usable on a phone. */
+        @media (max-width: 760px) {
+            .screenshot-strip {
+                overflow-x: auto;
+                justify-content: flex-start;
+                gap: 12px;
+                padding: 8px 20px 16px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .screenshot-strip img {
+                transform: none !important;
+                margin: 0;
+                width: 150px;
+                flex-shrink: 0;
+                scroll-snap-align: center;
+            }
+        }
 
         /* LIGHTBOX */
         .lightbox {
@@ -623,13 +649,11 @@
 <div class="screenshot-strip-wrap">
     <div class="screenshot-strip">
         <img src="screenshots/iphone_promo_garage.png" alt="TrailRig Garage — My Bikes view">
-        <img src="screenshots/iphone_promo_needs_attention.png" alt="Needs attention — service due alerts">
-        <img src="screenshots/iphone_promo_service_intervals.png" alt="Service intervals — fork and shock">
-        <img src="screenshots/iphone_promo_damping.png" alt="Damping profiles — Dialed In">
-        <img src="screenshots/iphone_promo_cost.png" alt="Cost Dashboard — spend by category">
+        <img src="screenshots/iphone_promo_scan1.png" alt="Scan an invoice — parts extracted automatically">
         <img src="screenshots/iphone_promo_weight.png" alt="Weight Dashboard — every gram counts">
-        <img src="screenshots/iphone_promo_crankset.png" alt="Track every part — wear and distance">
-        <img src="screenshots/iphone_promo_events.png" alt="Events — race calendar">
+        <img src="screenshots/iphone_promo_cost.png" alt="Cost Dashboard — spend by category">
+        <img src="screenshots/iphone_promo_damping.png" alt="Damping profiles — Dialed In">
+        <img src="screenshots/iphone_promo_needs_attention.png" alt="Never miss a service — needs attention alerts">
         <img src="screenshots/iphone_promo_pro.png" alt="TrailRig Pro — everything you need">
     </div>
 </div>
