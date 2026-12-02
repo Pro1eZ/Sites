@@ -81,6 +81,7 @@
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
+            overflow-x: hidden; /* guard the hero strip's full-bleed 100vw from causing a sideways scrollbar */
         }
 
         /* NAV */
@@ -430,6 +431,14 @@
         .screenshot-strip-wrap {
             overflow: hidden;
             padding: 20px 0 50px;
+            /* Break out of the hero's 860px max-width so the 9-phone fan has full-viewport room and the
+               faded edge phones aren't clipped (full-bleed, re-centered). */
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
         }
         /* Fanned lineup on wide screens: phones overlap with a gentle tilt (center raised). Keeps the
            .screenshot-strip class so the existing lightbox/zoom (click + arrows + swipe) still binds. */
@@ -437,7 +446,7 @@
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 30px 0 10px;
         }
