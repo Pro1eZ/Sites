@@ -268,7 +268,11 @@
             transition: border-color 0.2s;
         }
         .feature-card:hover { border-color: var(--purple, #8C52FF); }
-        .feature-card.pro { border-color: rgba(var(--brand-purple-rgb, 140, 82, 255),0.3); }
+        .feature-card.pro {
+            border-color: var(--purple, #8C52FF);
+            box-shadow: 0 0 0 1px var(--purple, #8C52FF), 0 4px 16px rgba(var(--brand-purple-rgb, 140, 82, 255), 0.18);
+            background: rgba(var(--brand-purple-rgb, 140, 82, 255), 0.07);
+        }
         /* Icon + title on ONE line. Float the icon; the h3 uses overflow:hidden so it forms a block
            formatting context that sits BESIDE the float (a flex/normal h3 drops below it). Para clears. */
         .feature-icon { font-size: 1.5rem; float: left; margin: 0 10px 0 0; line-height: 1.5; }
@@ -1038,18 +1042,15 @@
     var navFeatures = document.getElementById('nav-features');
     var navPro = document.getElementById('nav-pro');
     var sectionFeatures = document.getElementById('features');
-    // The Pro FEATURE CARDS live inside the #features section; the #pro block (the €9.99 upgrade card)
-    // sits ~3000px below them. Anchor the Pro highlight to the START of the Pro cards region so "Pro"
-    // lights up when the visitor is actually viewing Pro content, not only at that distant block.
-    var sectionPro = document.getElementById('pro-cards-start');
-    if (!navFeatures || !navPro || !sectionFeatures || !sectionPro) return;
+    var proCardsStart = document.getElementById('pro-cards-start');
+    if (!navFeatures || !navPro || !sectionFeatures || !proCardsStart) return;
     function update(){
         var line = window.innerHeight * 0.33;
         var featuresTop = sectionFeatures.getBoundingClientRect().top;
-        var proTop = sectionPro.getBoundingClientRect().top;
-        var proActive = proTop <= line;                 // scrolled into/past the Pro cards region
-        var featuresActive = !proActive && featuresTop <= line; // in the free-features region
-        if (!proActive && featuresTop > line) featuresActive = true; // hero in view → default Features
+        var proCardsTop = proCardsStart.getBoundingClientRect().top;
+        var proActive = proCardsTop <= line;
+        var featuresActive = !proActive && featuresTop <= line;
+        if (!proActive && featuresTop > line) featuresActive = true;
         navPro.classList.toggle('active', proActive);
         navFeatures.classList.toggle('active', featuresActive);
     }
