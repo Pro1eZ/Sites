@@ -1028,15 +1028,24 @@
     var sectionFeatures = document.getElementById('features');
     var sectionPro = document.getElementById('pro');
     if (!navFeatures || !navPro || !sectionFeatures || !sectionPro) return;
-    var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-            if (e.target === sectionPro) navPro.classList.toggle('active', e.isIntersecting);
-            if (e.target === sectionFeatures) navFeatures.classList.toggle('active', e.isIntersecting);
-        });
-    }, { threshold: 0.1 });
-    io.observe(sectionFeatures);
-    io.observe(sectionPro);
-    navFeatures.classList.add('active'); // default on load
+    // Scroll-position trigger: the active section is the last one whose top has scrolled above a
+    // line ~1/3 down the viewport. This keeps "Pro" lit across the WHOLE Pro area (the upgrade block
+    // and everything after it) rather than only while the short #pro block is on screen, and keeps
+    // "Features" lit from load through the entire free-features region.
+    function update(){
+        var line = window.innerHeight * 0.33;
+        var featuresTop = sectionFeatures.getBoundingClientRect().top;
+        var proTop = sectionPro.getBoundingClientRect().top;
+        var proActive = proTop <= line;                 // scrolled into/past the Pro area
+        var featuresActive = !proActive && featuresTop <= line; // in Features, not yet at Pro
+        // Before Features even reaches the line (hero still in view), default to Features highlighted.
+        if (!proActive && featuresTop > line) featuresActive = true;
+        navPro.classList.toggle('active', proActive);
+        navFeatures.classList.toggle('active', featuresActive);
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
 })();
 </script>
 </body>
