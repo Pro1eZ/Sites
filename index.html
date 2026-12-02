@@ -429,8 +429,11 @@
 
         /* SCREENSHOT STRIP */
         .screenshot-strip-wrap {
-            overflow: hidden;
-            padding: 20px 0 50px;
+            /* Clip only horizontally (so the 100vw full-bleed can't cause a sideways scrollbar);
+               let vertical overflow show so the downward-tilted edge phones are never cut off. */
+            overflow-x: clip;
+            overflow-y: visible;
+            padding: 20px 0 90px;
             /* Break out of the hero's 860px max-width so the 9-phone fan has full-viewport room and the
                faded edge phones aren't clipped (full-bleed, re-centered). */
             width: 100vw;
