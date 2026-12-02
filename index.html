@@ -443,36 +443,29 @@
             margin-left: -50vw;
             margin-right: -50vw;
         }
-        /* Fanned lineup on wide screens: phones overlap with a gentle tilt (center raised). Keeps the
-           .screenshot-strip class so the existing lightbox/zoom (click + arrows + swipe) still binds. */
+        /* Straight-line lineup on wide screens (Option B): phones in a flat row, no tilt/overlap.
+           Keeps the .screenshot-strip class so the existing lightbox/zoom (click + arrows + swipe) binds. */
         .screenshot-strip {
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            max-width: 1200px;
+            gap: 16px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 30px 0 10px;
         }
         .screenshot-strip::-webkit-scrollbar { display: none; }
         .screenshot-strip img {
-            width: 170px;
+            width: 150px;
             height: auto;
             border-radius: 24px;
-            margin: 0 -24px;
             cursor: zoom-in;
             position: relative;
             transition: transform 0.2s, opacity 0.2s;
         }
-        /* 9 phones, Garage (5th) centered & front. Symmetric tilt out to each side. */
-        .screenshot-strip img:nth-child(1) { transform: translateY(56px) rotate(-12deg); z-index: 1; opacity: 0.45; }
-        .screenshot-strip img:nth-child(2) { transform: translateY(36px) rotate(-9deg);  z-index: 2; }
-        .screenshot-strip img:nth-child(3) { transform: translateY(20px) rotate(-6deg);  z-index: 3; }
-        .screenshot-strip img:nth-child(4) { transform: translateY(8px)  rotate(-3deg);  z-index: 4; }
-        .screenshot-strip img:nth-child(5) { transform: translateY(0)    rotate(0deg);   z-index: 5; }
-        .screenshot-strip img:nth-child(6) { transform: translateY(8px)  rotate(3deg);   z-index: 4; }
-        .screenshot-strip img:nth-child(7) { transform: translateY(20px) rotate(6deg);   z-index: 3; }
-        .screenshot-strip img:nth-child(8) { transform: translateY(36px) rotate(9deg);   z-index: 2; }
-        .screenshot-strip img:nth-child(9) { transform: translateY(56px) rotate(12deg);  z-index: 1; opacity: 0.45; }
+        /* 9 phones in a straight line, Garage (5th) centered. Only the first and last fade at the edges. */
+        .screenshot-strip img:nth-child(1) { opacity: 0.45; }
+        .screenshot-strip img:nth-child(9) { opacity: 0.45; }
         .screenshot-strip img:hover { transform: translateY(-10px) scale(1.05) !important; z-index: 20 !important; opacity: 1 !important; }
         /* Back-to-top button — appears after scrolling down, smooth-scrolls to top. */
         #back-to-top {
