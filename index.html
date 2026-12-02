@@ -311,6 +311,18 @@
         .pro-feature-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
         .pro-feature-text h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 3px; }
         .pro-feature-text p { font-size: 0.82rem; color: var(--secondary); margin: 0; }
+        /* Partner logo badge: BikePlan's logo is dark/red on a solid white JPG, so it needs a light
+           backing to stay legible. Make that white deliberate — rounded, padded, with a soft ring —
+           so it reads as an intentional partner badge rather than an accidental white gap on the dark card. */
+        .partner-logo-wrap {
+            background: #fff;
+            border-radius: 10px;
+            padding: 8px 14px;
+            display: inline-block;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
         .price-tag {
             display: inline-block;
             background: linear-gradient(135deg, var(--purple, #8C52FF), var(--purple2, #8C52FF));
@@ -754,7 +766,7 @@
             <h3>Insurance Vault <span class="pro-badge">PRO</span></h3>
             <p>Store each bike's policy — insurer, number, coverage, premium — and attach the insurance document (PDF or photo), synced across your devices. Set a renewal date and get reminded a week before it expires.</p>
             <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);text-align:center;">
-                <div style="background:#fff;border-radius:8px;padding:6px 12px;display:inline-block;margin-bottom:8px;">
+                <div class="partner-logo-wrap">
                     <img src="logo-bikeplan-v.jpg" alt="BikePlan.cz" style="height:48px;width:auto;display:block;">
                 </div>
                 <div style="font-size:12px;color:var(--secondary);">Czech &amp; Slovak riders: get bike insurance from <strong style="color:var(--text);">BikePlan.cz</strong> — use code <strong style="color:var(--purple, #8C52FF);">TRAILRIG</strong> for 10% off</div>
@@ -1042,6 +1054,12 @@
         if (!proActive && featuresTop > line) featuresActive = true;
         navPro.classList.toggle('active', proActive);
         navFeatures.classList.toggle('active', featuresActive);
+        // NAV-DIAG — TEMPORARY, remove after diagnosing. Prints live scroll math to an on-screen badge.
+        var d = document.getElementById('navDiag');
+        if (!d) { d = document.createElement('div'); d.id = 'navDiag';
+            d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;background:rgba(0,0,0,0.85);color:#0f0;font:11px monospace;padding:6px 8px;border-radius:6px;white-space:pre;pointer-events:none;';
+            document.body.appendChild(d); }
+        d.textContent = 'NAV-DIAG line=' + Math.round(line) + ' featuresTop=' + Math.round(featuresTop) + ' proTop=' + Math.round(proTop) + '\nfeaturesActive=' + featuresActive + ' proActive=' + proActive;
     }
     update();
     window.addEventListener('scroll', update, { passive: true });
